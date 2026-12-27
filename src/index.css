@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #111111;
+  --color-carbon: #1B1B1B;
+  --color-slate-card: #242424;
+  --color-bone: #F5F2EB;
+  --color-ash: #A6A39B;
+  --color-lime: #C8F169;
+  --color-lime-dim: #B2DC52;
+  --color-stone-warm: #D8D0C2;
+
+  --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-primary: #111111;
+  --bg-secondary: #1B1B1B;
+  --bg-card: #242424;
+  --text-primary: #F5F2EB;
+  --text-secondary: #A6A39B;
+  --accent-lime: #C8F169;
+  --accent-stone: #D8D0C2;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  overflow-x: clip;
+  min-height: 100vh;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Subtle luxury scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #111111;
+}
+::-webkit-scrollbar-thumb {
+  background: #333330;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C8F169;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Subtle dark showroom architectural light */
+.showroom-radial {
+  background:
+    radial-gradient(ellipse 64% 48% at 50% 18%, rgba(216, 208, 194, 0.08) 0%, rgba(27, 27, 27, 0) 68%),
+    linear-gradient(180deg, #161614 0%, #111111 60%, #171716 100%);
+}
+
+.wardrobe-stage {
+  background:
+    radial-gradient(ellipse 70% 42% at 50% 8%, rgba(200, 241, 105, 0.05) 0%, rgba(27, 27, 27, 0) 58%),
+    radial-gradient(ellipse 60% 35% at 50% 16%, rgba(245, 242, 235, 0.07) 0%, transparent 65%),
+    linear-gradient(180deg, #181817 0%, #121211 54%, #1A1A18 100%);
+}
+
+/* Natural subtle hanging garment sway */
+@keyframes wybeSwayA {
+  0%, 100% { transform: rotate(-1.15deg) translateY(0px); }
+  50% { transform: rotate(1.2deg) translateY(1.5px); }
+}
+@keyframes wybeSwayB {
+  0%, 100% { transform: rotate(1.0deg) translateY(1px); }
+  50% { transform: rotate(-1.35deg) translateY(-0.5px); }
+}
+@keyframes wybeSwayC {
+  0%, 100% { transform: rotate(-0.8deg) translateY(0px); }
+  50% { transform: rotate(1.45deg) translateY(1px); }
+}
+
+.sway-a { transform-origin: 50% 6px; animation: wybeSwayA 6.2s ease-in-out infinite; }
+.sway-b { transform-origin: 50% 6px; animation: wybeSwayB 7.0s ease-in-out infinite; }
+.sway-c { transform-origin: 50% 6px; animation: wybeSwayC 7.8s ease-in-out infinite; }
+
+@keyframes slowKenBurns {
+  0% { transform: scale(1.0); }
+  50% { transform: scale(1.06); }
+  100% { transform: scale(1.0); }
+}
+.ken-burns {
+  animation: slowKenBurns 14s ease-in-out infinite;
+}
+
+@keyframes marqueeSlide {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marqueeSlide 28s linear infinite;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Accessible reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .sway-a, .sway-b, .sway-c, .ken-burns, .marquee-track {
+    animation: none !important;
+  }
+  * { scroll-behavior: auto !important; }
+}
+
+:focus-visible {
+  outline: 2px solid #C8F169;
+  outline-offset: 2px;
+}
+
+.garment-card-shadow {
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.52), 0 4px 14px rgba(0, 0, 0, 0.3);
+}
+.garment-card-shadow-active {
+  box-shadow: 0 32px 72px rgba(0, 0, 0, 0.68), 0 0 0 1.5px rgba(200, 241, 105, 0.55);
+}
